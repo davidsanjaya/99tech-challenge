@@ -12,6 +12,8 @@ export default function Problem2Page() {
   const [fromToken, setFromToken] = useState("");
   const [toToken, setToToken] = useState("");
   const [isRotating, setIsRotating] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   const from = tokens.find((t) => t.symbol === fromToken);
   const to = tokens.find((t) => t.symbol === toToken);
@@ -33,8 +35,20 @@ export default function Problem2Page() {
     setTimeout(() => setIsRotating(false), 300);
   };
 
-  const handleConfirm = () => {
-    alert(`Swapping ${amount} ${fromToken} for ${receivedAmount} ${toToken}`);
+  const handleConfirm = async () => {
+    if (!amount || !fromToken || !toToken) return;
+
+    setSubmitting(true);
+
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+
+      setSuccessMessage(
+        `Successfully swapped ${amount} ${fromToken} for ${receivedAmount} ${toToken}`,
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleAmountChange = (value: string) => {
@@ -143,10 +157,16 @@ export default function Problem2Page() {
           <button
             className="w-full rounded-xl bg-blue-600 py-3 font-semibold text-white"
             onClick={handleConfirm}
-            disabled={!amount || !fromToken || !toToken || loading}
+            disabled={!amount || !fromToken || !toToken || submitting}
           >
-            Confirm Swap
+            {submitting ? "Swapping..." : "Confirm Swap"}
           </button>
+
+          {successMessage && (
+            <div className="mt-4 rounded-xl border border-green-500 bg-green-500/10 p-3 text-green-400">
+              {successMessage}
+            </div>
+          )}
         </div>
       </div>
     </div>

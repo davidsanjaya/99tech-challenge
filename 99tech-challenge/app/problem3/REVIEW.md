@@ -68,7 +68,7 @@ amount: number;
 
 Then:
 
-````md
+`````md
 ## 3. Use of any
 
 ### Problem
@@ -175,4 +175,27 @@ export interface FormattedWalletBalance extends WalletBalance {
 
 and a clean WalletRow.tsx.
 ````
-````
+`````
+
+```
+
+# Problem 2 - Currency Swap
+
+## Run
+
+npm install
+npm run dev
+
+## Build
+
+npm run build
+
+## Features
+
+- Currency swap form
+- Searchable token selector
+- Token icons
+- Exchange rate calculation
+- Loading state simulation
+- Responsive layout
+```
