@@ -34,3 +34,21 @@ input[type="number"]::-webkit-outer-spin-button {
 input[type="number"] {
   -moz-appearance: textfield;
 }
+
+.token-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.token-scrollbar::-webkit-scrollbar-track {
+  background: #27272a; /* zinc-800 */
+  border-radius: 9999px;
+}
+
+.token-scrollbar::-webkit-scrollbar-thumb {
+  background: #52525b; /* zinc-600 */
+  border-radius: 9999px;
+}
+
+.token-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #71717a; /* zinc-500 */
+}

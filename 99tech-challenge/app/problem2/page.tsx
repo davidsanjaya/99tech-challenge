@@ -11,6 +11,7 @@ export default function Problem2Page() {
   const [amount, setAmount] = useState("");
   const [fromToken, setFromToken] = useState("");
   const [toToken, setToToken] = useState("");
+  const [isRotating, setIsRotating] = useState(false);
 
   const from = tokens.find((t) => t.symbol === fromToken);
   const to = tokens.find((t) => t.symbol === toToken);
@@ -24,9 +25,12 @@ export default function Problem2Page() {
 
   const handleSwap = () => {
     const temp = fromToken;
+    setIsRotating(true);
 
     setFromToken(toToken);
     setToToken(temp);
+
+    setTimeout(() => setIsRotating(false), 300);
   };
 
   const handleConfirm = () => {
@@ -72,9 +76,9 @@ export default function Problem2Page() {
         <h1 className="mb-6 text-2xl font-bold text-white">Currency Swap</h1>
 
         {exchangeRate > 0 && (
-          <p className="text-sm text-zinc-400">
+          <div className="mt-4 text-center text-sm text-zinc-400">
             1 {fromToken} = {exchangeRate.toFixed(6)} {toToken}
-          </p>
+          </div>
         )}
 
         <div className="space-y-4">
@@ -85,6 +89,7 @@ export default function Problem2Page() {
               <input
                 type="number"
                 value={amount}
+                placeholder="Please enter an amount"
                 onChange={(e) => handleAmountChange(e.target.value)}
                 className="flex-1 rounded-xl border border-zinc-700 bg-zinc-800 p-3 text-white"
               />
@@ -100,10 +105,16 @@ export default function Problem2Page() {
 
           <div className="flex justify-center">
             <button
-              className="h-14 w-14 rounded-full bg-zinc-800 text-white mt-4"
+              className="h-14 w-14 rounded-full bg-zinc-800 text-white mt-4 flex items-center justify-center hover:bg-zinc-700 transition-transform duration-300"
               onClick={handleSwap}
             >
-              ⇅
+              <span
+                className={`transition-transform duration-300 ${
+                  isRotating ? "rotate-180" : ""
+                }`}
+              >
+                ⇅
+              </span>
             </button>
           </div>
 
@@ -132,6 +143,7 @@ export default function Problem2Page() {
           <button
             className="w-full rounded-xl bg-blue-600 py-3 font-semibold text-white"
             onClick={handleConfirm}
+            disabled={!amount || !fromToken || !toToken || loading}
           >
             Confirm Swap
           </button>

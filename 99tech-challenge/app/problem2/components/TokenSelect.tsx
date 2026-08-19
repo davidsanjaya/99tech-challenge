@@ -53,9 +53,20 @@ export default function TokenSelect({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full rounded-xl border border-zinc-700 bg-zinc-800 p-3 text-left text-white"
+        className="flex w-full items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-800 p-3 text-left text-white"
       >
+        {value && (
+          <Image
+            src={getTokenIcon(value)}
+            alt={value}
+            width={20}
+            height={20}
+            className="h-5 w-5 rounded-full"
+          />
+        )}
+
         {value || "Select Token"}
+        <span>▼</span>
       </button>
 
       {/* Dropdown */}
@@ -71,7 +82,10 @@ export default function TokenSelect({
           />
 
           {/* Options */}
-          <div className="max-h-64 overflow-y-auto" ref={dropdownRef}>
+          <div
+            className="max-h-64 overflow-y-auto token-scrollbar"
+            ref={dropdownRef}
+          >
             {filteredTokens.map((token) => (
               <button
                 key={token.symbol}

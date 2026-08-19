@@ -20,3 +20,7 @@ export function sum_to_n_b(n: number): number {
 export function sum_to_n_c(n: number): number {
   return (n * (n + 1)) / 2;
 }
+
+export default function Page() {
+  return <div>Not implemented</div>;
+}

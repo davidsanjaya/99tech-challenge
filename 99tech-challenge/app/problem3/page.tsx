@@ -78,3 +78,7 @@ export const WalletPage: React.FC<Props> = (props: Props) => {
 
   return <div {...rest}>{rows}</div>;
 };
+
+export default function Page() {
+  return <div>Not implemented</div>;
+}
